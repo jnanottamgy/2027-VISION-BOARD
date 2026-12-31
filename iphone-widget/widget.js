@@ -1,14 +1,12 @@
-// The daily log of the 2027 board, as a sunrise. Each of the 8 habits is 1 arc of today's sun. The year is a picture of dots: a logged day lights its own dot of it.
-const HABITS = [   // key, name, short name, icon. In the order of the sun's arcs, from its middle out
+// The daily log of the 2027 board. Tap a tile, and the picked day lights up in the grid of that metric. Below the tiles: body fat and money.
+const HABITS = [   // key, name, short name, icon
   ["train", "Train", "Train", "barbell"], ["eat", "Eat clean", "Eat", "fork-knife"], ["sit", "Meditate", "Zen", "flower-lotus"], ["build", "Build", "Build", "code"],
   ["post", "Post", "Post", "camera"], ["clip", "Clip", "Clip", "scissors"], ["study", "Study", "Study", "book-open"], ["music", "Music", "Music", "music-note"],
 ];
 const COUNTS = [["trips", "Trips", 12], ["abroad", "Abroad", 2], ["tracks", "Tracks", 5], ["ink", "Tattoos", 3]];
 const NAMES = { all: "All 8 habits", ...Object.fromEntries([...HABITS, ...COUNTS].map(([k, name]) => [k, name])), fat: "Body fat", money: "Money" }, VIEWS = Object.keys(NAMES);
 const YEAR = 365, FAT = { from: 35, to: 10, day: 181 }, LAKH = 100000;   // 10% by June 30, the 181st day
-const INK = "#FFFFFF", GROUND = "#0C1136", WELL = "#1E2559", GRAY = "#FFFFFFB3", FAINT = { color: INK, opacity: 0.35 };
-const SUN = ["#FFF0A8", "#FFDD55", "#FFC233", "#FFA13C", "#FF7F4D", "#FF6471", "#FF5F9E", "#93A5FF"], MOON = "#C3CCFF", GLOW = { linear: ["#FFE066", "#FF9A45", "#FF6471"], from: "top", to: "bottom" };
-const SKY = ["#2C49DC", "#304EE4", "#3553EA", "#3B59EF", "#425FF3", "#4A67F7", "#536FFA", "#5D78FD", "#6881FF"], SEA = ["#3B57E8", "#314CD6", "#2842C4"];
+const INK = "#FFFFFF", GROUND = "#0E0F12", LIME = "#DCFF2E", WELL = "#2A2D34", GRAY = "#FFFFFFB3", FAINT = { color: INK, opacity: 0.35 };
 
 // from parts.js, as they are
 const FULL = { maxWidth: "infinity", maxHeight: "infinity" }, LEFT = { maxWidth: "infinity", frameAlign: "leading" };
@@ -19,7 +17,7 @@ const system = ({ ground = { light: "#FFFFFF", dark: "#1F1F1F" }, ink = { light:
   return { t, second: (s, font = 15, o = {}) => t(s, font, "regular", { color: gray, ...o }),
     quiet: (label, action, args, o) => Button({ action, args, hidden: o?.hidden }, pill(label, ink, { height: 32, padding: { horizontal: 12 }, border: { color: { color: ink, opacity: 0.2 }, width: 1 }, ...o, hidden: undefined })),
     round: (icon, label, action, args, o) => Button({ action, args, hidden: o?.hidden }, Icon(icon, { label, font: 17, color: gray, width: 32, height: 32, ...o, hidden: undefined })),
-    root: { containerBackground: { linear: [ground, ground] }, tint: accent, color: ink, design: "rounded", lineGap: 3, padding: 4, ...FULL } }; };
+    root: { containerBackground: { linear: [ground, ground] }, tint: accent, color: ink, lineGap: 3, padding: 4, ...FULL } }; };
 const DAY = 86400000;
 const dayAt = (year, month, day) => Date.UTC(year, month - 1, day) / DAY;
 const FORMATS = new Map(), formatOf = (locale, options) => { const key = locale + JSON.stringify(options); if (!FORMATS.has(key)) FORMATS.set(key, new Intl.DateTimeFormat(locale, options)); return FORMATS.get(key); };
@@ -47,7 +45,7 @@ const seg7 = (x, y, h, text, lit, unlit, lean = 0.08) => { const s = String(text
   const paint = (d, fill, acc) => (fill ? Array.from({ length: Math.ceil(d.length / 198) }, (_, i) => draw(d.slice(i * 198, i * 198 + 198), w, h, { fill, accentable: acc })) : null);
   return box(x, y, w, h, paint(off, unlit, false), paint(on, lit, true)); };
 
-const { t, second, quiet, round, root: base } = system({ ground: GROUND, ink: INK, gray: GRAY, accent: SUN[2] });
+const { t, second, quiet, round, root: base } = system({ ground: GROUND, ink: INK, gray: GRAY, accent: LIME });
 const settingsOf = ctx => ctx.settings ?? Object.fromEntries(Object.entries(widget.settings).map(([key, s]) => [key, s.default]));
 const FIRST = dayAt(2027, 1, 1), BIRTHDAY = dayAt(2027, 12, 17), LARGER = ["large", "extraLarge", "extraWide"];   // these can go back to a day that was missed
 const within = (low, n, high) => Math.max(low, Math.min(n, high)), rupees = n => "₹" + n.toLocaleString("en-IN");
@@ -57,8 +55,8 @@ const daysOf = s => s.days ?? Object.fromEntries(Object.entries(s.log).map(([d, 
 // where the race stands on the picked day, and what is logged on it
 const read = ctx => {
   const today = dayOf(ctx.now, ctx.timeZone), b = ctx.state.back, back = LARGER.includes(ctx.family) && b.on === today ? b.n : 0, day = Math.max(today, FIRST) - back, days = daysOf(ctx.state), entry = days[day] ?? {};   // before the race, a tap is a plan for day 1
-  const n = Math.min(today, day) - FIRST + 1, early = n < 1, over = n > YEAR, run = within(0, n, YEAR), left = YEAR - run, shown = early ? 1 - n : run;
-  return { today, back, day, days, entry, early, run, shown, done: HABITS.filter(h => entry[h[0]]).length, label: early ? "Starts in" : over ? "Finished" : "Day",
+  const n = Math.min(today, day) - FIRST + 1, early = n < 1, over = n > YEAR, run = within(0, n, YEAR), left = YEAR - run, shown = early ? 1 - n : run, done = HABITS.filter(h => entry[h[0]]).length;
+  return { today, back, day, days, entry, early, run, shown, done, label: early ? "Starts in" : over ? "Finished" : "Day", says: done + " of 8 " + (early ? "on day 1" : back ? "done" : "today"),
     line: early ? (shown === 1 ? "day" : "days") : over ? "" : day === BIRTHDAY ? "22 today" : left ? left + " to go" : "Last day",
     name: early ? "Plan day 1" : back === 0 ? "Today" : back === 1 ? "Yesterday" : sayDay(day, ctx.locale) };
 };
@@ -73,45 +71,42 @@ const about = (ctx, r, k) => { const goal = COUNTS.find(c => c[0] === k), logged
   if (goal) return total(r, k) + " of " + goal[2]; const row = k === "all" ? 0 : streak(d => (r.days[d]?.[k] ? true : undefined), r.today);
   return count(logged, "day") + (k === "all" ? " logged" : row > 1 ? ", " + row + " in a row" : ""); };
 
-const clock = (r, h) => ZStack({ label: r.label + " " + r.shown }, seg7(0, 0, h, String(r.shown).padStart(3, "0"), GLOW, { color: INK, opacity: 0.08 }));
-// today's sun, of radius R: the arc of each habit lights up when it is done
-const sun = (r, R) => ZStack({ width: 2 * R, height: R, label: r.done + " of 8 habits" }, HABITS.map(([k], i) => Path({ d: [["A", 0.5, 1, (i + 0.5) / 8, 180, 360]], stroke: r.entry[k] ? SUN[i] : { color: SUN[i], opacity: 0.2 }, lineWidth: R / 8 - 1, width: 2 * R, height: R })));
-// The picture of the year, 1 line a month and 1 column a date: a sun of 8 arcs in the sky, over the sea of October to December
-const ART = Array.from({ length: 372 }, (_, i) => { const c = i % 31, m = Math.floor(i / 31), x = Math.abs(c - 15), d = Math.hypot(x, 8.5 - m), s = m - 9;
-  return s < 0 ? (d < 8 ? SUN[Math.floor(d)] : SKY[m]) : x < [8, 6, 4][s] && ![c % 5 === 4, c % 4 === 0, c % 2 === 0][s] ? SUN[Math.floor(x)] : SEA[s]; });
-// all habits: the dots of the picture (the more of the 8, the brighter), a sunrise from left to right where the year is a strip. 1 metric: its own color. The ring is the picked day.
+const clock = (r, h) => ZStack({ label: r.label + " " + r.shown }, seg7(0, 0, h, String(r.shown).padStart(3, "0"), LIME, { color: LIME, opacity: 0.1 }));
+// A chequered flag, 12 columns wide. Its light squares fill from left to right as the days go by, and that of the picked day is lime.
+const flag = (r, width, rows) => { const height = width * rows / 12, light = Array.from({ length: 12 * rows }, (_, i) => [Math.floor(i / rows), i % rows]).filter(([c, y]) => (c + y) % 2 === 0), at = r.early ? -1 : r.run === YEAR ? light.length : Math.floor((r.run - 1) * light.length / YEAR);
+  const part = (fill, wanted) => { const d = light.filter((_, i) => wanted(i)).flatMap(([c, y]) => [["M", c / 12, y / rows], ["L", (c + 1) / 12, y / rows], ["L", (c + 1) / 12, (y + 1) / rows], ["L", c / 12, (y + 1) / rows], ["Z"]]); return d.length ? draw(d, width, height, { fill }) : null; };
+  return ZStack({ width, height, label: Math.round(r.run / YEAR * 100) + "% of the year run" }, part(INK, i => i < at), part(LIME, i => i === at), part({ color: INK, opacity: 0.2 }, i => i > at)); };
+// The year as dots, for 1 metric or for all habits (the more of the 8, the brighter). byMonth: 1 line a month. The ring is the picked day.
 const yearMap = (r, k, width, byMonth) => {
-  const cells = byMonth ? Array.from({ length: 372 }, (_, i) => { const m = Math.floor(i / 31) + 1, day = dayAt(2027, m, i % 31 + 1); return day < dayAt(2027, m + 1, 1) ? day : null; }) : Array.from({ length: YEAR }, (_, i) => FIRST + i), at = cells.indexOf(r.day), own = SUN[HABITS.findIndex(h => h[0] === k)] ?? MOON;
-  const shade = (day, i) => { const e = r.days[day] ?? {}, v = k === "all" ? HABITS.filter(h => e[h[0]]).length / HABITS.length : e[k] ? 1 : 0, color = k !== "all" ? own : byMonth ? ART[i] : SUN[7 - Math.floor(i / YEAR * 8)];
-    return v ? { color, opacity: 0.55 + 0.45 * v } : day < r.today ? { color: INK, opacity: k === "all" ? 0.12 : 0.3 } : k === "all" ? { color, opacity: 0.27 } : 0; };
-  return Dots({ ...(byMonth ? { columns: 31 } : { rows: 7 }), gap: 0.22, shape: "circle", color: own, empty: { color: INK, opacity: 0.13 }, width, height: byMonth ? width / 31 * 12 : width / 53 * 7, today: at < 0 ? undefined : at, label: NAMES[k] + ", the days of 2027", data: cells.map((day, i) => (day === null ? null : shade(day, i))) }); };
+  const cells = byMonth ? Array.from({ length: 372 }, (_, i) => { const m = Math.floor(i / 31) + 1, day = dayAt(2027, m, i % 31 + 1); return day < dayAt(2027, m + 1, 1) ? day : null; }) : Array.from({ length: YEAR }, (_, i) => FIRST + i), at = cells.indexOf(r.day);
+  const shade = day => { const e = r.days[day] ?? {}, v = k === "all" ? HABITS.filter(h => e[h[0]]).length / HABITS.length : e[k] ? 1 : 0; return v ? 0.3 + 0.7 * v : day < r.today ? FAINT : 0; };
+  return Dots({ ...(byMonth ? { columns: 31 } : { rows: 7 }), gap: 0.25, shape: "circle", color: LIME, empty: { color: INK, opacity: 0.16 }, width, height: byMonth ? width / 31 * 12 : width / 53 * 7, today: at < 0 ? undefined : at, label: NAMES[k] + ", the days of 2027", data: cells.map(day => (day === null ? null : shade(day))) }); };
 const months = (r, w) => HStack({ spacing: 0, width: w }, "JFMAMJJASOND".split("").map((m, i) => t(m, 13, "regular", { color: partsOf(r.day).month === i + 1 ? INK : GRAY, maxWidth: "infinity" })));
 // the body fat against the straight way from 35% on day 1 to 10% on June 30
 const fatMap = (r, w, h) => { const x = d => 0.02 + 0.96 * within(0, d - FIRST, YEAR - 1) / (YEAR - 1), y = v => 1 - v / 40, all = fats(r), thin = Math.ceil(all.length / 180), pts = all.filter((_, i) => i % thin === 0 || i === all.length - 1), end = all.at(-1) ?? [r.today, FAT.from];
   return ZStack({ align: "topLeading", width: w, height: h, privacy: true, label: "Body fat " + end[1] + "%, plan 10% by June 30" },
     Path({ d: [["M", x(FIRST), y(FAT.from)], ["L", x(FIRST + FAT.day - 1), y(FAT.to)], ["L", 0.98, y(FAT.to)]], stroke: FAINT, lineWidth: 2, dash: [4, 5], width: w, height: h }),
-    pts.length > 1 ? Path({ d: pts.map(([d, v], i) => [i ? "L" : "M", x(d), y(v)]), stroke: SUN[3], lineWidth: 3, lineCap: "round", width: w, height: h }) : null,
-    Circle({ fill: SUN[1], width: 12, height: 12, offset: { x: x(end[0]) * w - 6, y: y(end[1]) * h - 6 } })); };
+    pts.length > 1 ? Path({ d: pts.map(([d, v], i) => [i ? "L" : "M", x(d), y(v)]), stroke: LIME, lineWidth: 3, lineCap: "round", width: w, height: h }) : null,
+    Circle({ fill: LIME, width: 10, height: 10, offset: { x: x(end[0]) * w - 5, y: y(end[1]) * h - 5 } })); };
 // 12 months: a bar grows out of its dot, and reaches the dashed line at 1 lakh
 const moneyMap = (r, w, h) => ZStack({ align: "topLeading", width: w, height: h, privacy: true, label: "Money by month, goal " + rupees(LAKH) },
   Path({ d: [["M", 0, 0.01], ["L", 1, 0.01]], stroke: FAINT, lineWidth: 2, dash: [4, 5], width: w, height: h }),
-  HStack({ align: "bottom", spacing: 0, width: w, height: h }, Array.from({ length: 12 }, (_, i) => { const v = moneyIn(r, 2027, i + 1); return ZStack({ align: "bottom", height: h, maxWidth: "infinity", frameAlign: "bottom" }, Capsule({ fill: v > 0 ? GLOW : FAINT, width: 12, height: Math.max(12, within(0, v / LAKH, 1) * h) })); })));
+  HStack({ align: "bottom", spacing: 0, width: w, height: h }, Array.from({ length: 12 }, (_, i) => { const v = moneyIn(r, 2027, i + 1); return ZStack({ align: "bottom", height: h, maxWidth: "infinity", frameAlign: "bottom" }, Capsule({ fill: v > 0 ? LIME : FAINT, width: 12, height: Math.max(12, within(0, v / LAKH, 1) * h) })); })));
 
-const tile = (r, k, w, h, hue, face, words, o) => { const on = !!r.entry[k], color = on ? GROUND : INK;
-  return Button({ action: "rec", args: { k } }, VStack({ spacing: 4, width: w, height: h, cornerRadius: 12, background: on ? hue : WELL, ...(on ? {} : o) }, face(on, color), words ? t(words, 13, "medium", { color }) : null)); };
-const habit = (r, [k, name, , icon], w, h, words) => { const hue = SUN[HABITS.findIndex(x => x[0] === k)]; return tile(r, k, w, h, hue, on => Icon(icon, { font: 17, style: on ? "fill" : "regular", color: on ? GROUND : hue, label: (words ? "" : name + ", ") + (on ? "done" : "not done"), effect: { value: on ? 1 : 0 } }), words); };
+const tile = (r, k, w, h, face, words, o) => { const on = !!r.entry[k], color = on ? GROUND : INK;
+  return Button({ action: "rec", args: { k } }, VStack({ spacing: 4, width: w, height: h, cornerRadius: 12, background: on ? LIME : WELL, ...(on ? {} : o) }, face(on, color), words ? t(words, 13, "semibold", { color }) : null)); };
+const habit = (r, [k, name, , icon], w, h, words) => tile(r, k, w, h, (on, color) => Icon(icon, { font: 17, style: on ? "fill" : "regular", color, label: (words ? "" : name + ", ") + (on ? "done" : "not done"), effect: { value: on ? 1 : 0 } }), words);
 const row = kids => HStack({ spacing: 8 }, kids);
 const habits = (r, w, h, short) => [0, 4].map(i => row(HABITS.slice(i, i + 4).map(x => habit(r, x, w, h, x[short ? 2 : 1]))));
-const counts = (r, w, h) => row(COUNTS.map(([k, name, max]) => tile(r, k, w, h, MOON, (on, color) => t(total(r, k) + " of " + max, 15, "semibold", { color, contentTransition: "numericText" }), name, { background: GROUND, border: { color: { color: INK, opacity: 0.25 }, width: 2 } })));   // an open one is a line, one with an entry on the picked day is filled
+const counts = (r, w, h) => row(COUNTS.map(([k, name, max]) => tile(r, k, w, h, (on, color) => t(total(r, k) + " of " + max, 15, "semibold", { color, contentTransition: "numericText" }), name, { background: GROUND, border: { color: { color: INK, opacity: 0.25 }, width: 2 } })));   // an open one is a line, one with an entry on the picked day is filled
 const number = (title, value, ...keys) => HStack({ spacing: 8, height: 38, margin: { trailing: -4 } }, VStack({ align: "leading", spacing: 4, ...LEFT }, second(title, 13), t(value, 15, "semibold", { privacy: true, contentTransition: "numericText" })), keys);
 const add = (label, k, by, hidden) => quiet(label, "add", { k, by }, { font: 13, hidden });
 const numbers = (ctx, r) => [number("Body fat, goal 10%", fatOf(r) + "%", add("−0.5", "fat", -0.5), add("+0.5", "fat", 0.5)),
   number("Money in " + sayDay(r.day, ctx.locale, { month: "long" }), rupees(moneyOf(r)), add("−1K", "money", -1000, moneyOf(r) <= 0), add("+1K", "money", 1000), add("+10K", "money", 10000))];
-// the clock, and the picked day over its sun. From day 2 on, the arrows go back to a day that was missed
+// the clock and the flag, with the picked day over the flag. From day 2 on, the arrows go back to a day that was missed
 const top = (r, h, width) => { const w = seg7w(h, "000"), arrow = (icon, label, by, hidden, o) => round(icon, label, "step", { by }, { hidden, ...o });
   return HStack({ align: "bottom", spacing: 16 }, VStack({ align: "leading", spacing: 4 }, HStack({ spacing: 0, width: w }, second(r.label, 13), Spacer({ minLength: 4 }), second(r.line, 13)), clock(r, h)),
-    VStack({ align: "leading", spacing: 2, width: width - w - 16 }, HStack({ spacing: 8, height: 32 }, t(r.name, 15, "semibold", { minScale: 0.87, ...LEFT }), r.today > FIRST ? [arrow("caret-left", "Day before", 1, r.back >= Math.min(60, r.today - FIRST)), arrow("caret-right", "Day after", -1, r.back === 0, { frameAlign: "trailing" })] : null),
-      HStack({ align: "bottom", spacing: 12, ...LEFT }, sun(r, Math.min(h - 14, 48)), VStack({ align: "leading", spacing: 6 }, t(r.done + " of 8", 15, "semibold", { contentTransition: "numericText" }), second("done", 13))))); };
+    VStack({ align: "leading", spacing: 2 }, HStack({ spacing: 8, height: 32 }, t(r.name, 15, "semibold", { minScale: 0.87, ...LEFT }), r.today > FIRST ? [arrow("caret-left", "Day before", 1, r.back >= Math.min(60, r.today - FIRST)), arrow("caret-right", "Day after", -1, r.back === 0, { frameAlign: "trailing" })] : null), flag(r, width - w - 16, 3))); };
 const grid = (ctx, r, w) => { const k = viewOf(ctx, r), h = w / 31 * 12;
   return VStack({ align: "leading", spacing: 0 }, HStack({ spacing: 8, height: 32, width: w }, t(NAMES[k], 15, "semibold", { fixedSize: true }), second(about(ctx, r, k), 15, { minScale: 0.87, privacy: k === "fat" || k === "money", contentTransition: "numericText", ...LEFT }),
     round("caret-left", "Metric before", "turn", { by: -1 }), round("caret-right", "Next metric", "turn", { by: 1 }, { frameAlign: "trailing" })),
@@ -144,11 +139,11 @@ widget = {
     const f = ctx.family, r = read(ctx), gap = (min, max) => Spacer({ minLength: min, maxHeight: max });
     if (f === "small") { const s = (ctx.width - 48) / 3, pad = HABITS.map(x => habit(r, x, s, s));   // 9 keys: the day, and the 8 habits
       return VStack({ ...base, padding: 0, spacing: 8 }, row([VStack({ spacing: 4, width: s, height: s }, clock(r, 15), second(r.done + "/8", 13)), ...pad.slice(0, 2)]), row(pad.slice(2, 5)), row(pad.slice(5))); }
-    if (f === "medium") { const w = seg7w(36, "000"), tw = (ctx.width - 32 - 4 - w - 16 - 24) / 4;
-      return HStack({ ...base, padding: 0, spacing: 16 }, VStack({ align: "leading", spacing: 0, width: w, maxHeight: "infinity", padding: { vertical: 4 }, margin: { leading: 4 } }, second(r.label, 13), gap(4, 4), clock(r, 36), gap(6), sun(r, 34), gap(4), second(r.done + " of 8 done", 13)),
+    if (f === "medium") { const w = seg7w(40, "000"), tw = (ctx.width - 32 - 4 - w - 16 - 24) / 4;
+      return HStack({ ...base, padding: 0, spacing: 16 }, VStack({ align: "leading", spacing: 0, width: w, maxHeight: "infinity", padding: { vertical: 4 }, margin: { leading: 4 } }, second(r.label, 13), gap(4, 4), clock(r, 40), gap(6), flag(r, w, 2), gap(6), second(r.done + " of 8 done", 13)),
         VStack({ spacing: 8 }, habits(r, tw, (ctx.height - 40) / 2, true))); }
     const wide = ctx.width - 40, tw = (ctx.width - 32 - 24) / 4, reach = { margin: { horizontal: -4 } };
-    if (f === "large") return VStack({ ...base, align: "leading", spacing: 0 }, top(r, 56, wide), gap(8), HStack({ spacing: 8 }, t(NAMES.all, 15, "semibold", LEFT), second(about(ctx, r, "all"))), gap(6, 6), yearMap(r, "all", wide), gap(10),
+    if (f === "large") return VStack({ ...base, align: "leading", spacing: 0 }, top(r, 56, wide), gap(8), HStack({ spacing: 8 }, t(r.says, 15, "semibold", LEFT), second(about(ctx, r, "all"))), gap(6, 6), yearMap(r, "all", wide), gap(10),
       VStack({ spacing: 8, ...reach, margin: { horizontal: -4, bottom: -4 } }, habits(r, tw, 47), counts(r, tw, 47)));
     if (f === "extraWide") { const w = (ctx.width - 72) / 2, s = (w + 4 - 24) / 4;
       return HStack({ ...base, align: "top", spacing: 32 }, VStack({ align: "leading", spacing: 0, width: w, maxHeight: "infinity" }, top(r, 72, w), gap(12), grid(ctx, r, w)),
