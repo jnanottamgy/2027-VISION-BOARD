@@ -1,0 +1,5 @@
+@font-face{font-family:SGE;src:url(../fonts/SpecialGothicExpandedOne.ttf)}
+@font-face{font-family:SGC;src:url(../fonts/SpecialGothicCondensedOne.ttf)}
+@font-face{font-family:SG;src:url(../fonts/SpecialGothic.ttf);font-weight:400 700;font-stretch:75% 125%}
+@font-face{font-family:Mono;src:url(../fonts/JetBrainsMono.ttf);font-weight:100 800}
+*{box-sizing:border-box;margin:0;padding:0}html,body{background:transparent}

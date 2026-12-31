@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Jnanottam’s 2027</title>
+<meta name="claude:search" content="A 2027 vision board laid out like race-day kit on a sunlit red running track. Every goal is an object: race bib, laptop, cash, vinyl record, passport, medal. A switch flips the board between disciplined and crazy, with music and objects you can throw. Goal board, year plan, new year resolutions, manifestation board.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#d8401a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23dd4318' d='M0 0h64v64H0z'/%3E%3Cpath fill='%23fff' d='M6 0h6v64H6zM52 0h6v64h-6z'/%3E%3Ctext x='32' y='44' font-family='Arial Black,Arial' font-weight='900' font-size='30' text-anchor='middle' fill='%23fff'%3E27%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="fonts/special-gothic-expanded.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="sprites.css">
+</head>
+<body>
+<main class="board" id="board">
+  <i class="line l"></i><i class="line r"></i>
+
+  <section class="hero">
+    <h1 class="sr">Jnanottam’s 2027 vision board</h1>
+    <i class="start"></i>
+
+    <div class="switch" role="group" aria-label="How the board behaves">
+      <button id="calm" aria-pressed="true">Very disciplined</button>
+      <button id="crazy" aria-pressed="false">Very, very crazy</button>
+    </div>
+
+    <div class="it bib" data-s="bib"><img class="s" src="img/bib-shadow.webp" alt=""><img class="o" fetchpriority="high" src="img/bib.webp" alt="Race bib number 2027. Jnanottam, age 21, class CSE, turns 22 on 17 December."></div>
+    <div class="it clock" data-s="clock"><img class="s" src="img/clock-shadow.webp" alt=""><img class="o" src="img/clock.webp" alt=""><div class="led" id="led" aria-hidden="true"></div></div>
+    <p class="cap" id="cap">1 January to 31 December. The clock is running.</p>
+
+    <div class="it shoes" data-s="shoes"><img class="s" src="img/shoes-shadow.webp" alt=""><img class="o" src="img/shoes.webp" alt=""></div>
+    <div class="it helmet" data-s="helmet"><img class="s" src="img/helmet-shadow.webp" alt=""><img class="o" src="img/helmet.webp" alt=""></div>
+    <div class="it goggles" data-s="goggles"><img class="s" src="img/goggles-shadow.webp" alt=""><img class="o" src="img/goggles.webp" alt=""></div>
+    <div class="say iron"><h2>Ironman</h2><p>3.8 km swim. 180 km ride. 42.2 km run. One day.</p></div>
+    <p class="hint">Tap anything, it plays a sound. Drag it, throw it.</p>
+  </section>
+
+  <section class="goals">
+    <article class="g-body">
+      <div class="kit"><div class="it scale" data-s="scale"><img class="s" src="img/scale-shadow.webp" alt=""><img class="o" src="img/scale.webp" alt=""></div><div class="it dumbbells" data-s="dumbbells"><img class="s" src="img/dumbbells-shadow.webp" alt=""><img class="o" src="img/dumbbells.webp" alt=""></div></div>
+      <div class="say"><h2>Sub 10%</h2><p>Body fat, down from 35%. Done by June.</p></div>
+    </article>
+    <article class="g-sit">
+      <div class="kit"><div class="it bowl" data-s="bowl"><img class="s" src="img/bowl-shadow.webp" alt=""><img class="o" src="img/bowl.webp" alt=""></div></div>
+      <div class="say"><h2>Meditate</h2><p>Start. Sit still. Come back tomorrow.</p></div>
+    </article>
+    <article class="g-cash">
+      <div class="kit"><div class="it cash" data-s="cash"><img class="s" src="img/cash-shadow.webp" alt=""><img class="o" src="img/cash.webp" alt=""></div></div>
+      <div class="say"><h2><i class="rs">₹</i>1,00,000 a month</h2><p>From the business. I’m at ₹15,000 now.</p></div>
+    </article>
+
+    <article class="g-build">
+      <div class="kit"><div class="it laptop" data-s="laptop"><img class="s" src="img/laptop-shadow.webp" alt=""><img class="o" src="img/laptop.webp" alt=""></div></div>
+      <div class="say"><h2>Build something people know me for</h2><p>In tech. Shipped, used, talked about.</p></div>
+    </article>
+    <article class="g-ig">
+      <div class="kit"><div class="it phone" data-s="phone"><img class="s" src="img/phone-shadow.webp" alt=""><img class="o" src="img/phone.webp" alt=""></div></div>
+      <div class="say"><h2>Blow up on IG</h2><p>Scale it like crazy.</p></div>
+    </article>
+    <article class="g-clip">
+      <div class="kit"><div class="it scissors" data-s="scissors"><img class="s" src="img/scissors-shadow.webp" alt=""><img class="o" src="img/scissors.webp" alt=""></div></div>
+      <div class="say"><h2>Clip and get paid</h2><p>Become a clipper. Make money off every cut.</p></div>
+    </article>
+
+    <article class="g-music">
+      <div class="kit"><div class="it vinyl" data-s="vinyl"><img class="s" src="img/vinyl-shadow.webp" alt=""><img class="o" src="img/vinyl.webp" alt=""></div><div class="it midi" data-s="midi"><img class="s" src="img/midi-shadow.webp" alt=""><img class="o" src="img/midi.webp" alt=""></div></div>
+      <div class="say"><h2>5 tracks on Spotify</h2><p>Learn how to make music. Then make it magical.</p></div>
+    </article>
+    <article class="g-ink">
+      <div class="kit"><div class="it tattoo" data-s="tattoo"><img class="s" src="img/tattoo-shadow.webp" alt=""><img class="o" src="img/tattoo.webp" alt=""></div></div>
+      <div class="say"><h2>3 tattoos</h2><p>All three this year.</p></div>
+    </article>
+
+    <article class="g-live">
+      <div class="kit"><div class="it disco" data-s="disco"><img class="s" src="img/disco-shadow.webp" alt=""><img class="o" src="img/disco.webp" alt=""></div><div class="it wristbands" data-s="wristbands"><img class="s" src="img/wristbands-shadow.webp" alt=""><img class="o" src="img/wristbands.webp" alt=""></div></div>
+      <div class="say"><h2>Live, not just grind</h2><p>Party. Go to concerts. Meet people.</p></div>
+    </article>
+    <article class="g-loyal">
+      <div class="kit"><div class="it chai" data-s="chai"><img class="s" src="img/chai-shadow.webp" alt=""><img class="o" src="img/chai.webp" alt=""></div></div>
+      <div class="say"><h2>Loyal people</h2><p>Make friends. Build it real. Keep the ones who stay.</p></div>
+    </article>
+    <article class="g-study">
+      <div class="kit"><div class="it badge" data-s="badge"><img class="s" src="img/badge-shadow.webp" alt=""><img class="o" src="img/badge.webp" alt=""></div><div class="it books" data-s="books"><img class="s" src="img/books-shadow.webp" alt=""><img class="o" src="img/books.webp" alt=""></div></div>
+      <div class="say"><h2>Grind harder</h2><p>Sit for placements. Then a very good uni for a Master’s or MBA. If the business takes off first, neither.</p></div>
+    </article>
+  </section>
+
+  <section class="year">
+    <div class="trip say"><h2>12 trips</h2><p>At least one every month.</p></div>
+    <div class="abroad"><div class="it passport" data-s="passport"><img class="s" src="img/passport-shadow.webp" alt=""><img class="o" src="img/passport.webp" alt=""></div><div class="say"><h2>1 or 2 abroad</h2><p>Passport out.</p></div></div>
+    <ol class="months" id="months">
+      <li><div class="it ticket" data-s="ticket-1"><img class="s" src="img/ticket-1-shadow.webp" alt=""><img class="o" decoding="async" src="img/ticket-1.webp" alt="January"></div></li>
+      <li><div class="it ticket" data-s="ticket-2"><img class="s" src="img/ticket-2-shadow.webp" alt=""><img class="o" decoding="async" src="img/ticket-2.webp" alt="February"></div></li>
+      <li><div class="it ticket" data-s="ticket-3"><img class="s" src="img/ticket-3-shadow.webp" alt=""><img class="o" decoding="async" src="img/ticket-3.webp" alt="March"></div></li>
+      <li><div class="it ticket" data-s="ticket-4"><img class="s" src="img/ticket-4-shadow.webp" alt=""><img class="o" decoding="async" src="img/ticket-4.webp" alt="April"></div></li>
+      <li><div class="it ticket" data-s="ticket-5"><img class="s" src="img/ticket-5-shadow.webp" alt=""><img class="o" decoding="async" src="img/ticket-5.webp" alt="May"></div></li>
+      <li><div class="it ticket" data-s="ticket-6"><img class="s" src="img/ticket-6-shadow.webp" alt=""><img class="o" decoding="async" src="img/ticket-6.webp" alt="June"></div><b>Sub 10%</b></li>
+      <li><div class="it ticket" data-s="ticket-7"><img class="s" src="img/ticket-7-shadow.webp" alt=""><img class="o" decoding="async" src="img/ticket-7.webp" alt="July"></div></li>
+      <li><div class="it ticket" data-s="ticket-8"><img class="s" src="img/ticket-8-shadow.webp" alt=""><img class="o" decoding="async" src="img/ticket-8.webp" alt="August"></div></li>
+      <li><div class="it ticket" data-s="ticket-9"><img class="s" src="img/ticket-9-shadow.webp" alt=""><img class="o" decoding="async" src="img/ticket-9.webp" alt="September"></div></li>
+      <li><div class="it ticket" data-s="ticket-10"><img class="s" src="img/ticket-10-shadow.webp" alt=""><img class="o" decoding="async" src="img/ticket-10.webp" alt="October"></div></li>
+      <li><div class="it ticket" data-s="ticket-11"><img class="s" src="img/ticket-11-shadow.webp" alt=""><img class="o" decoding="async" src="img/ticket-11.webp" alt="November"></div></li>
+      <li><div class="it ticket" data-s="ticket-12"><img class="s" src="img/ticket-12-shadow.webp" alt=""><img class="o" decoding="async" src="img/ticket-12.webp" alt="December"></div><b>Turn 22</b></li>
+    </ol>
+  </section>
+
+  <section class="finish">
+    <div class="bday"><div class="it candles" data-s="candles"><img class="s" src="img/candles-shadow.webp" alt=""><img class="o" src="img/candles.webp" alt=""></div><div class="say"><h2>22 on 17 December</h2><p>With two weeks still on the clock.</p></div></div>
+    <div class="tape" aria-hidden="true"></div>
+    <div class="it medal" data-s="medal"><img class="s" src="img/medal-shadow.webp" alt=""><img class="o" src="img/medal.webp" alt="Finisher’s medal: Ironman, 226 km, 2027, Jnanottam"></div>
+    <div class="say end"><h2><span>I know it’s a lot.</span> <span>But I am crazy, bro.</span></h2><p>Finish line: 31 December 2027. Huge things, done.</p></div>
+  </section>
+</main>
+<script src="music.js"></script>
+<script src="board.js"></script>
+</body>
+</html>

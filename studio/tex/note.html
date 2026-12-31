@@ -1,0 +1,6 @@
+<!doctype html><meta charset=utf-8><link rel=stylesheet href=base.css><style>
+body{width:1500px;height:660px;background:linear-gradient(90deg,#b9bfae,#cfd3c2 45%,#b4bcae);position:relative;overflow:hidden;color:#3e4a44}
+svg{position:absolute;inset:0}b{position:absolute;font:150px/1 SGE;letter-spacing:-4px}span{position:absolute;font:700 44px/1 SG}
+</style><svg width=1500 height=660 id=s></svg><b style="right:56px;top:46px">500</b><b style="left:52px;bottom:42px;font-size:104px">&#8377;500</b><span style="left:56px;top:58px">Five hundred</span>
+<script>let h='';for(let k=0;k<46;k++){let d='';for(let x=0;x<=1500;x+=10){const y=330+Math.sin(x/110+k*.13)*(60+k*4)+Math.sin(x/47-k*.09)*26;d+=(x?'L':'M')+x+' '+y.toFixed(1)}h+=`<path d="${d}" fill="none" stroke="#6d7c70" stroke-width="2.4" opacity=".42"/>`}
+for(let r=20;r<200;r+=9)h+=`<circle cx="760" cy="330" r="${r}" fill="none" stroke="#56655b" stroke-width="3" opacity=".6"/>`;s.innerHTML=h+'<rect x="22" y="22" width="1456" height="616" fill="none" stroke="#56655b" stroke-width="7" opacity=".7"/>'</script>

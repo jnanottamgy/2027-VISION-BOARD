@@ -1,0 +1,7 @@
+studio/out/
+studio/tex/*.png
+studio/tex/*.npy
+studio/venv/
+__pycache__/
+node_modules/
+.DS_Store

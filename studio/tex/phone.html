@@ -1,0 +1,11 @@
+<!doctype html><meta charset=utf-8><link rel=stylesheet href=base.css><style>
+body{width:1000px;height:2120px;background:#fff;position:relative;overflow:hidden;font-family:SG;color:#111}
+.top{height:150px;display:flex;justify-content:space-between;align-items:flex-end;padding:0 84px 26px;font:700 50px/1 SG}
+.g{position:absolute;left:0;right:0;top:150px;bottom:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;background:#fff}
+.g div{position:relative;overflow:hidden}.g div::after{content:"";position:absolute;right:26px;top:26px;border-left:34px solid #fff;border-top:21px solid transparent;border-bottom:21px solid transparent;opacity:.95}
+.pop{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#ff2d55;color:#fff;border-radius:120px;padding:46px 74px 46px 62px;display:flex;gap:40px;align-items:center;font:230px/.9 SGE;box-shadow:0 30px 90px #0007;letter-spacing:-8px}
+.pop:after{content:"";position:absolute;left:50%;bottom:-54px;margin-left:-60px;border:60px solid transparent;border-top-color:#ff2d55;border-bottom:0}
+</style><div class=top><span>2027</span><span>IG</span></div><div class=g id=g></div>
+<div class=pop><svg width=230 height=210 viewBox="0 0 24 22"><path fill="#fff" d="M12 21.6C5.4 16.6.6 12.4.6 7.3.6 3.6 3.4.8 6.9.8c2 0 3.9 1 5.1 2.6C13.2 1.8 15.100.8 17.100.8c3.500 0 6.300 2.800 6.300 6.500 0 5.100-4.800 9.300-11.400 14.300z"/></svg><span>99+</span></div>
+<script>const c=[['#1a45d6','#58c7ff'],['#ffb400','#ff5a1f'],['#ff2d8a','#ff8f6b'],['#00a37a','#b6f25a'],['#5b2bd9','#c07bff'],['#ff4b2b','#ffd23e'],['#0c1a4d','#3b6bff'],['#dcff2e','#00b48a'],['#ff7ac2','#ffd9a0'],['#12b5e5','#d8fbff'],['#ff3d3d','#7a0f5b'],['#ffd23e','#ff7a00'],['#263cff','#ff4fa0'],['#0f7a5c','#dcff2e'],['#ffb3d1','#ff3d6e']];
+g.innerHTML=c.map(([a,b],i)=>`<div style="background:radial-gradient(circle at ${[30,70,50][i%3]}% ${[72,60,80][(i>>1)%3]}%,#fff9 0 ${8+i%4*3}%,#0000 ${8.5+i%4*3}%),linear-gradient(${(i*47)%360}deg,${a},${b})"></div>`).join('')</script>

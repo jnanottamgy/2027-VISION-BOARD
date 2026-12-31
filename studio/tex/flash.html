@@ -1,0 +1,19 @@
+<!doctype html><meta charset=utf-8><link rel=stylesheet href=base.css><style>
+body{width:2500px;height:1240px}#p{position:absolute;inset:0;background:#fbf8ee;border-radius:26px}svg{position:absolute;inset:0}
+b{position:absolute;bottom:58px;font:92px/1 SGE;font-weight:400;color:#1c1a18;transform:translateX(-50%)}</style><div id=p></div>
+<svg viewBox="0 0 2500 1240" fill="none" stroke="#1c1a18" stroke-width="17" stroke-linejoin="round" stroke-linecap="round">
+<path d="M833 90V1150M1667 90V1150" stroke="#cfc8b4" stroke-width="7" stroke-dasharray="26 22"/>
+<!-- 1 heart and banner -->
+<path d="M417 905C250 772 128 640 128 455C128 322 222 236 322 236C370 236 400 262 417 300C434 262 464 236 512 236C612 236 706 322 706 455C706 640 584 772 417 905Z" fill="#ff2d4f"/>
+<path d="M196 440C196 360 244 306 306 300" stroke="#fff" stroke-width="26"/>
+<path d="M76 610C190 520 330 506 417 546C510 588 640 572 758 470L762 602C642 706 504 716 410 672C322 634 196 652 84 742Z" fill="#fbf8ee"/>
+<path d="M84 742L56 690M76 610L30 700L84 742M758 470L806 520L762 602"/>
+<!-- 2 lightning -->
+<path d="M1322 176L1034 640H1224L1124 1010L1474 512H1270L1400 176Z" fill="#ffc21a"/><path d="M1330 250L1118 590" stroke="#fff" stroke-width="22"/>
+<g stroke-width="13"><path d="M994 300v70M959 335h70M1512 700v80M1472 740h80M1500 290v50M1475 315h50M1010 860v56M982 888h56"/></g>
+<!-- 3 sun over sea -->
+<circle cx="2083" cy="560" r="172" fill="#ff7a2e"/><g id="r"></g>
+<path d="M1786 742C1850 690 1910 690 1970 742S2100 794 2160 742S2300 690 2380 742V832C2320 884 2230 884 2160 832S2030 780 1970 832S1850 884 1786 832Z" fill="#1a45d6"/><path d="M1786 912C1850 860 1910 860 1970 912S2100 964 2160 912S2300 860 2380 912"/>
+</svg><b style="left:417px">1</b><b style="left:1250px">2</b><b style="left:2083px">3</b>
+<script>let h='';for(let i=0;i<13;i++){const a=Math.PI+i*Math.PI/12,l=i%2?330:292;h+=`<path d="M${2083+Math.cos(a)*218} ${560+Math.sin(a)*218}L${2083+Math.cos(a)*l} ${560+Math.sin(a)*l}"/>`}document.getElementById('r').innerHTML=h;
+const t=document.createElementNS('http://www.w3.org/2000/svg','text');t.setAttribute('transform','translate(420 640) rotate(-7)');t.setAttribute('text-anchor','middle');t.setAttribute('fill','#1c1a18');t.setAttribute('stroke','none');t.style.font='112px SGE';t.textContent='2027';document.querySelector('svg').append(t)</script>

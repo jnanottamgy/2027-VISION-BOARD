@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<!-- Lays every object out in one frame. Open with #phone or #desktop; studio/README.md says how to export. -->
+<html lang="en"><meta charset="utf-8"><title>Wallpaper</title>
+<link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../sprites.css">
+<style>
+body{overflow:hidden}
+#w{position:relative;width:100vw;height:100vh;background:var(--track);overflow:hidden;isolation:isolate}
+#w::after{content:"";position:absolute;inset:0;z-index:1;background:url(../img/track.webp) 0 0/240px}
+#w .it{position:absolute;width:auto}
+#w i{position:absolute;background:#fff;z-index:0}
+</style>
+<div id="w"></div>
+<script>
+{
+// rows of [object, relative height]; each row is stretched to fill the width between the lane lines
+const PLAN = {
+  phone: { edge: 28, line: 9, top: 184, gap: 14, vgap: 13, bib: 238, rows: [
+    [['shoes', 1], ['helmet', 1], ['goggles', .56], ['medal', 1.14]],
+    [['scale', 1], ['bowl', .95], ['cash', .95], ['dumbbells', .8]],
+    [['laptop', 1.12], ['phone', 1.06], ['scissors', .82], ['badge', 1.2]],
+    [['vinyl', .92], ['tattoo', 1], ['chai', .92]],
+    [['books', 1.04], ['disco', .9], ['passport', .72], ['candles', .8]] ] },
+};
+const w = document.getElementById('w'), W = innerWidth, H = innerHeight, kind = location.hash.slice(1) || 'phone';
+const put = (n, x, y, ww) => { const d = document.createElement('div'); d.className = 'it'; d.dataset.s = n; d.style.cssText = `left:${x}px;top:${y}px;width:${ww}px`; d.innerHTML = `<img class="s" src="../img/${n}-shadow.webp"><img class="o" src="../img/${n}.webp">`; w.append(d); return d; };
+const bar = (l, t, ww, h) => { const i = document.createElement('i'); i.style.cssText = `left:${l}px;top:${t}px;width:${ww}px;height:${h}px`; w.append(i); };
+const ratio = n => { const d = put(n, 0, 0, 100), r = +getComputedStyle(d).getPropertyValue('--r'); d.remove(); return r; };
+const rowOut = (row, x0, x1, y, gap) => { // justify one row, return its height
+  const r = row.map(([n, k]) => [n, k, ratio(n)]), sum = r.reduce((a, [, k, q]) => a + k / q, 0), h = (x1 - x0 - gap * (row.length - 1)) / sum, tall = Math.max(...r.map(([, k]) => k * h));
+  let x = x0; for (const [n, k, q] of r) { const ih = k * h; put(n, x, y + (tall - ih) / 2, ih / q); x += ih / q + gap; } return tall; };
+if (kind === 'phone') {
+  const p = PLAN.phone; bar(p.edge - 18, 0, p.line, H); bar(W - p.edge + 9, 0, p.line, H); bar(p.edge - 18, 64, W - 2 * (p.edge - 18), p.line);
+  let y = p.top; const bw = p.bib; put('bib', (W - bw) / 2, y, bw); y += bw * ratio('bib') + p.vgap;
+  for (const row of p.rows) y += rowOut(row, p.edge, W - p.edge, y, p.gap) + p.vgap; console.log('bottom', Math.round(y), 'of', H);
+} else {
+  const m = W / 1440; bar(34 * m, 0, 20 * m, H); bar(W - 54 * m, 0, 20 * m, H);
+  const L = 84 * m, R = W - 84 * m, g = 26 * m, bw = 430 * m, bx = (W - bw) / 2, by = 262 * m;
+  let y = 42 * m; const h1 = rowOut([['shoes', 1.05], ['helmet', 1.02], ['goggles', .62], ['scale', 1], ['dumbbells', .8], ['bowl', .88], ['cash', .9], ['medal', 1.28]], L, R, y, g);
+  put('bib', bx, by, bw); const yl = by + 6 * m;
+  rowOut([['laptop', 1], ['phone', .94]], L, bx - g * 1.5, yl, g * 1.4);
+  let yr = by; yr += rowOut([['vinyl', 1], ['midi', .8]], bx + bw + g * 1.3, R, yr, g) + g; rowOut([['tattoo', 1], ['disco', .86]], bx + bw + g * 1.3, R, yr, g);
+  rowOut([['badge', 1.28], ['books', 1], ['scissors', .84], ['passport', .7], ['chai', 1], ['wristbands', .66], ['candles', .8]], L, R, 612 * m, g);
+}
+document.title = 'ready';
+}
+</script></html>

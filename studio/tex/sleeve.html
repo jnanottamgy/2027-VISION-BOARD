@@ -1,0 +1,8 @@
+<!doctype html><meta charset=utf-8><link rel=stylesheet href=base.css><body style="width:1800px;height:1800px;overflow:hidden;background:#0d1a5e"><canvas id=c width=1800 height=1800></canvas><script>
+const x=c.getContext('2d'),W=1800;let g=x.createLinearGradient(0,0,0,W);[[0,'#132a9c'],[.34,'#3a56f0'],[.52,'#ff5fa8'],[.66,'#ff8a3d'],[.72,'#ffd84a']].forEach(s=>g.addColorStop(...s));x.fillStyle=g;x.fillRect(0,0,W,W);
+let s=9;const r=()=>(s=(s*16807)%2147483647)/2147483647;for(let i=0;i<150;i++){const y=r()*820,a=(1-y/900)*.95;x.fillStyle=`rgba(255,255,255,${a*r()+.05})`;x.beginPath();x.arc(r()*W,y,1.5+r()*4.5,0,7);x.fill()}
+const cy=1290;['#ff3d8b','#ff6a4d','#ff9d3a','#ffd23e','#fff3b8'].forEach((k,i)=>{x.fillStyle=k;x.beginPath();x.arc(900,cy,770-i*140,Math.PI,0);x.fill()});
+g=x.createLinearGradient(0,cy,0,W);g.addColorStop(0,'#1b2fb8');g.addColorStop(1,'#0a1450');x.fillStyle=g;x.fillRect(0,cy,W,W);
+['#ff3d8b','#ff6a4d','#ff9d3a','#ffd23e','#fff3b8'].forEach((k,i)=>{x.fillStyle=k;x.globalAlpha=.95;const w=770-i*140;for(let j=0;j<11;j++){const y=cy+22+j*44,ww=w*(1-j*.052)*(1-.12*Math.sin(j*2.1+i));if(j%2==0||i>1){x.fillRect(900-ww+(i*17*j)%40,y,ww*2-((i*17*j)%40)*2,j%2?7:15)}}});x.globalAlpha=1;
+Promise.all([document.fonts.load('200px SGE'),document.fonts.load('600 80px SG')]).then(()=>{x.fillStyle='#fff';x.font='206px SGE';x.letterSpacing='-8px';x.fillText('Jnanottam',88,268);x.font='600 84px SG';x.letterSpacing='0px';x.fillText('Five tracks',100,390);
+const d=x.getImageData(0,0,W,W),p=d.data;for(let i=0;i<p.length;i+=4){const n=(r()-.5)*26;p[i]+=n;p[i+1]+=n;p[i+2]+=n}x.putImageData(d,0,0)})</script>

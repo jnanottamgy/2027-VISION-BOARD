@@ -1,0 +1,5 @@
+<!doctype html><meta charset=utf-8><link rel=stylesheet href=base.css><style>body{width:1200px;height:1700px;overflow:hidden;position:relative}
+b{position:absolute;left:86px;bottom:96px;font:208px/.9 SGE;letter-spacing:-8px;font-weight:400}span{position:absolute;left:94px;bottom:330px;font:600 74px/1.1 SG}</style>
+<body><script>const m=location.hash=='#mba';document.body.style.cssText=m?'background:#fdfdfb;color:#111':'background:#1a45d6;color:#fff';
+let s='';if(m){for(let i=0;i<9;i++)s+=`<rect x="${90+i*114}" y="${980-(i+1)*(i+1)*9.4-60}" width="88" height="${(i+1)*(i+1)*9.4+60}" fill="${i==8?'#ff2d78':'#111'}"/>`}else{for(let i=0;i<11;i++)s+=`<circle cx="600" cy="560" r="${420-i*38}" fill="none" stroke="#dcff2e" stroke-width="${i%2?6:20}"/>`}
+document.body.innerHTML=`<svg width=1200 height=1700 style="position:absolute;inset:0">${s}</svg><span>${m?'or an':'A very good'}</span><b>${m?'MBA':'Master&rsquo;s'}</b>`</script>
