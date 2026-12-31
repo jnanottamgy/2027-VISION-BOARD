@@ -1,0 +1,19 @@
+{"harness": "1.1", 
+  "name": "2027 Race Clock",
+  "prompt": "Can you make a widget for my iPhone? It is for my 2027 vision board: sub 10% body fat by June, an Ironman, meditate, build something in tech that people recognise me for, scale my IG like crazy, become a clipper and make money off it, 1 lakh a month from my business, grind harder and sit for placements, get into a very good uni for a Master's or MBA, at least 1 trip a month and 1 or 2 abroad, party, concerts and new people, loyal people around me, 5 tracks on Spotify, 3 tattoos, and I turn 22 on 17 December",
+  "look": {
+    "level": 3,
+    "style": "Race clock",
+    "idea": "Which day of the 2027 race, which goals done",
+    "hero": "The day of the year in lime race-clock digits",
+    "verdict": "15 goals to go",
+    "archetype": "number",
+    "palette": "near-black board, lime digits, white ink",
+    "type": "default, semibold names"
+  },
+  "hosts": [],
+  "location": false,
+  "settings": [],
+  "connector": null,
+  "updates": [{ "kind": "clock", "origin": "inferred", "every": 1440 }]
+}

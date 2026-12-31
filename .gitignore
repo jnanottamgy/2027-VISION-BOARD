@@ -5,3 +5,9 @@ studio/venv/
 __pycache__/
 node_modules/
 .DS_Store
+
+# made by the widget checker
+iphone-widget/*.svg
+iphone-widget/index.html
+iphone-widget/preview.json
+iphone-widget/start.js

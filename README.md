@@ -11,6 +11,8 @@ Open `index.html` in a browser. There is no build step, and it works offline.
 
 `wallpaper/` has the whole board in one frame, for your phone and your laptop.
 
+`iphone-widget/` is the code of the 2027 Race Clock widget, which runs in the Claude app on iPhone.
+
 ## Changing it
 
 | To change | Edit |
