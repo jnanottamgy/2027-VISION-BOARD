@@ -1,18 +1,26 @@
-{"skill": "97be1c24.14e14566", "harness": "1.1", 
-  "name": "2027 Race Clock",
-  "prompt": "Can you make a widget for my iPhone? It is for my 2027 vision board: sub 10% body fat by June, an Ironman, meditate, build something in tech that people recognise me for, scale my IG like crazy, become a clipper and make money off it, 1 lakh a month from my business, grind harder and sit for placements, get into a very good uni for a Master's or MBA, at least 1 trip a month and 1 or 2 abroad, party, concerts and new people, loyal people around me, 5 tracks on Spotify, 3 tattoos, and I turn 22 on 17 December",
-  "look": {
-    "level": 3,
-    "style": "Race clock",
-    "idea": "Which day of the 2027 race, which goals done",
-    "hero": "The day of the year in lime race-clock digits",
-    "archetype": "number",
-    "palette": "near-black board, lime digits, white ink",
-    "type": "default, semibold names"
-  },
-  "hosts": [],
-  "location": false,
-  "settings": [],
-  "connector": null,
-  "updates": [{ "kind": "clock", "origin": "inferred", "every": 1440 }]
+{
+ "skill": "97be1c24.08f0246f",
+ "harness": "1.1",
+ "name": "2027 Race Clock",
+ "prompt": "Can you make a widget for my iPhone? It is for my 2027 vision board. There should be a way I can record each metric into the grid, and think practically: only things that I can keep track of, not loyal people or live not just grind. My goals: sub 10% body fat by June and an Ironman, meditate, build something in tech that people recognise me for, scale my IG, become a clipper, 1 lakh a month from my business, grind harder for placements and a very good uni, at least 1 trip a month and 1 or 2 abroad, 5 tracks on Spotify, 3 tattoos, and I turn 22 on 17 December",
+ "look": {
+  "level": 3,
+  "style": "Race clock",
+  "idea": "What is logged today, and the year so far",
+  "hero": "The day of the year in lime race-clock digits",
+  "archetype": "tiles",
+  "palette": "near-black board, lime digits, white ink",
+  "type": "default, semibold names"
+ },
+ "hosts": [],
+ "location": false,
+ "settings": [],
+ "connector": null,
+ "updates": [
+  {
+   "kind": "clock",
+   "origin": "inferred",
+   "every": 1440
+  }
+ ]
 }
